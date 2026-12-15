@@ -1,0 +1,43 @@
+<section style="position: relative; height: min(62vh, 620px); min-height: 440px; overflow: hidden; background: #0E0C0A">
+<img class="kb" src="{{root}}assets/img/polki-diamond-pearl-earrings.webp" alt="Polki diamond and pearl drop earrings on dark stone" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%">
+<div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,8,6,.66), rgba(10,8,6,.12) 60%)"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: clamp(44px, 7vh, 80px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; color: #FFFFFF; padding: 0 24px">
+<p class="crumb hf" style="--d: .2s; margin: 0; font-size: 12px; letter-spacing: .2em"><a href="{{root}}">HOME</a> <span aria-hidden="true" style="margin: 0 8px; opacity: .6">/</span> COLLECTIONS</p>
+<p class="cz hf" style="--d: .35s; margin: 0; font-size: 13px; letter-spacing: .34em; color: #E0AC47">THE COLLECTIONS</p>
+<h1 class="cg hf" style="--d: .5s; margin: 0; font-weight: 300; font-size: clamp(48px, 6vw, 92px); line-height: 1">Five stories, <em>one craft</em></h1>
+</div>
+</section>
+<section style="padding: clamp(72px, 9vw, 130px) 24px clamp(48px, 6vw, 80px)">
+<div style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 26px">
+<div class="line" style="width: 64px; height: 1px; background: #E0AC47"></div>
+<p class="rv" style="margin: 0; font-size: 19px; line-height: 1.85; color: #4A4239">European design is at the heart of Evakala — from 1920s Paris to Victorian England — alongside the temple traditions of South India and a lightweight collection for every day.</p>
+</div>
+</section>
+<section style="padding: 0 clamp(20px, 4vw, 48px) clamp(96px, 11vw, 160px)">
+<div style="max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(96px, 11vw, 160px)">
+<sc-for list="{{ collections }}" as="c">
+<article id="{{ c.id }}" class="anchor" style="display: flex; flex-wrap: wrap; gap: clamp(36px, 6vw, 96px); align-items: center; flex-direction: {{ c.dir }}">
+<div class="zm rv clip" style="flex: 1 1 520px; min-width: 0; aspect-ratio: 4/5; max-height: 760px; position: relative"><img data-speed="0.06" data-scale="1.14" src="{{ c.img }}" alt="{{ c.alt }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></div>
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<p class="cz rv" style="margin: 0; font-size: 12px; letter-spacing: .32em; color: #0F4C5C">{{ c.num }}</p>
+<h2 class="cg rv" style="margin: 0; font-weight: 300; font-size: clamp(48px, 5vw, 80px); line-height: 1">{{ c.title }}</h2>
+<div class="line" style="width: 64px; height: 1px; background: #E0AC47; transform-origin: 0 50%"></div>
+<p class="rv" style="margin: 0; font-size: 17px; line-height: 1.85; color: #4A4239; max-width: 440px">{{ c.copy }}</p>
+<a class="cz ul rv" href="{{ c.href }}" style="align-self: flex-start; color: #1A1714; font-size: 12px; letter-spacing: .26em; margin-top: 8px">{{ c.cta }}</a>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+<section style="padding: clamp(88px, 10vw, 140px) 24px">
+<div class="rv" style="max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; align-items: center; text-align: center">
+<img src="{{root}}assets/img/evakala-mark-a.webp" alt="" style="width: 48px; height: 48px">
+<p class="cz" style="margin: 0; font-size: 13px; letter-spacing: .34em; color: #0F4C5C">PRIVATE VIEWING</p>
+<h2 class="cg" style="margin: 0; font-weight: 300; font-size: clamp(36px, 4vw, 56px); line-height: 1.1">Discover the collections <em>in person</em></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.8; color: #4A4239">Book a private appointment at our boutique in the Taj President, Mumbai.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px">
+<a class="btn btn-teal cz" href="{{root}}boutique/#appointment" style="background: #0F4C5C; color: #FFFFFF; padding: 18px 30px; font-size: 12px; letter-spacing: .24em; min-height: 52px; display: inline-flex; align-items: center">BOOK AN APPOINTMENT</a>
+<a class="btn btn-line cz" href="https://wa.me/919820732852" target="_blank" rel="noopener" style="border: 1px solid #1A1714; color: #1A1714; padding: 18px 30px; font-size: 12px; letter-spacing: .24em; min-height: 52px; display: inline-flex; align-items: center">ENQUIRE ON WHATSAPP</a>
+</div>
+</div>
+</section>
