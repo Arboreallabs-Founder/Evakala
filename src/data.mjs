@@ -2,8 +2,12 @@
 // Weights and prices come from the existing evakala.com store.
 
 // slug keeps the old evakala.com/product-page/<slug> address so search rankings carry over.
-const p = (name, cat, img, slug, desc, stone, gold, gross, price, alt) =>
-  ({ name, cat, img, slug, desc, stone, gold, gross, price, alt });
+// Optional last value: { metal: '14K' } when not 18K, { pos: '100%' } to shift the photo left or right in cards.
+const p = (name, cat, img, slug, desc, stone, gold, gross, price, alt, more) =>
+  ({ name, cat, img, slug, desc, stone, gold, gross, price, alt, metal: '18K', pos: '50%', ...more });
+
+// The first pieces in the list, this many, appear in the home page carousel.
+export const homeCount = 16;
 
 export const products = [
   p('Blue Topaz Earrings', 'Earrings', 'blue-topaz-earrings', 'blue-topaz-earrings', 'Natural sea-blue topaz earrings set in 18K yellow gold.', '9.25 ct', '1.11 g', '2.96 g', 24000, 'Blue topaz double-drop earrings in 18K gold beneath a green leaf'),
@@ -21,7 +25,34 @@ export const products = [
   p('Blue Topaz Drops', 'Necklaces', 'blue-topaz-drops', 'blue-topaz-drops', 'Natural blue topaz cut pears set in 18K yellow gold.', '23.9 ct', '1.73 g', '6.51 g', 40200, 'Blue topaz pear-drop necklace in 18K gold'),
   p('Green Amethyst Earrings', 'Earrings', 'green-amethyst-earrings', 'green-amethyst-earrings', 'Brilliantly cut natural green amethysts set in 18K yellow gold.', '32.1 ct', '0.880 g', '7.300 g', 27800, 'Pear-cut green amethyst earrings in 18K gold'),
   p('Emerald Necklace', 'Necklaces', 'emerald-necklace', 'emerald-necklace', 'Exquisite natural emeralds set in 18K yellow gold.', '7.05 ct', '2.60 g', '4.01 g', 56000, 'Emerald station necklace in 18K gold'),
-  p('Ruby Earrings', 'Earrings', 'ruby-earrings', 'ruby-earrings', 'Crimson rubies set in 18K yellow gold.', '6.85 ct', '1.77 g', '3.14 g', 52000, 'Ruby hoop earrings in 18K gold beneath a green leaf')
+  p('Ruby Earrings', 'Earrings', 'ruby-earrings', 'ruby-earrings', 'Crimson rubies set in 18K yellow gold.', '6.85 ct', '1.77 g', '3.14 g', 52000, 'Ruby hoop earrings in 18K gold beneath a green leaf'),
+  p('Amethyst Cabochon Eternity Ring', 'Rings', 'amethyst-cabochon-eternity-ring', 'amethyst-cabochon-eternity-ring', 'Natural cabochon amethysts set in 18K yellow gold.', '9 ct', '1.13 g', '2.93 g', 24000, 'Amethyst cabochon eternity ring in 18K gold on carved stone', { pos: '100%' }),
+  p('Amethyst & Citrine Earrings', 'Earrings', 'amethyst-citrine-earrings', 'amethyst-citrine-earrings', 'Natural amethyst and citrine double drops set in 18K yellow gold.', '15.45 ct (amethyst 6.80 ct, citrine 8.65 ct)', '1.30 g', '4.39 g', 24500, 'Amethyst and citrine double-drop earrings in 18K gold'),
+  p('Amethyst Oval Pendant', 'Pendants', 'amethyst-oval-pendant', 'amethyst-oval-pendant', 'A natural oval amethyst set in carved 14K yellow gold.', '20 ct', '3 g', '8.04 g (without chain)', 45000, 'Oval amethyst pendant on a gold chain', { metal: '14K' }),
+  p('Amethyst Pear Pendant', 'Pendants', 'amethyst-pear-pendant', 'amethyst-pear-pendant', 'A pear-shaped amethyst pendant set in 18K yellow gold.', '10.20 ct', '1.14 g', '3.18 g (without chain)', 24625, 'Pear-shaped amethyst pendant on a gold chain'),
+  p('Amethyst & Rainbow Moonstone Eternity Ring', 'Rings', 'amethyst-rainbow-moonstone-eternity-ring', 'amethyst-rainbow-moonstone-eternity-ring', 'A blissful combination of natural amethyst and rainbow moonstones set in 18K yellow gold.', '5.13 ct', '1.12 g', '2.140 g', 24300, 'Amethyst and rainbow moonstone eternity ring in 18K gold', { pos: '100%' }),
+  p('Aquamarine & Rainbow Moonstone Necklace', 'Necklaces', 'aquamarine-rainbow-moonstone-necklace', 'aquamarine-rainbow-moonstone-necklace', 'Natural aquamarine and rainbow moonstones set in 18K yellow gold.', '12.14 ct', '2.202 g', '4.630 g', 40000, 'Aquamarine and rainbow moonstone station necklace in 18K gold'),
+  p('Blue Sapphire Eternity Band', 'Rings', 'blue-sapphire-eternity-band', 'blue-sapphire-eternity-band', 'A triple line of oval blue sapphires set in 18K yellow gold.', '8.8 ct', '1.55 g', '3.31 g', 51000, 'Triple-line blue sapphire eternity band in 18K gold'),
+  p('Blue Topaz Hand Carved Pendant', 'Pendants', 'blue-topaz-hand-carved-pendant', 'blue-topaz-hand-carved-pendant', 'A beautifully hand-carved blue topaz pendant set in 18K yellow gold.', '34.54 ct', '0.838 g', '7.746 g (without chain)', 26500, 'Hand-carved blue topaz pendant on a gold collar'),
+  p('Blue Topaz Marquis Earrings', 'Earrings', 'blue-topaz-marquis-earrings', 'blue-topaz-marquis-earrings', 'Royal marquis-cut blue topaz set in 18K yellow gold.', '7.30 ct', '0.83 g', '2.29 g', 18000, 'Marquis-cut blue topaz earrings in 18K gold against a leaf', { pos: '0%' }),
+  p('Citrine Eternity Ring', 'Rings', 'citrine-cut-eternity-ring', 'citrine-cut-eternity-ring', 'Elegant natural citrines, cut and set in 18K yellow gold.', '4.81 ct', '1.079 g', '2.041 g', 21000, 'Cut citrine eternity ring in 18K gold on a stone block', { pos: '100%' }),
+  p('Green Amethyst Elegance', 'Earrings', 'citrine-elegance', 'citrine-elegance', 'Brilliantly cut natural drops dangling from 18K yellow gold.', '28.71 ct', '0.549 g', '6.336 g', 17500, 'Pale faceted marquise drop earrings in 18K gold beneath a leaf'),
+  p('Dazzling Citrine', 'Earrings', 'dazzling-citrine', 'dazzling-citrine', 'Elegant pear-shaped citrine earrings set in 18K yellow gold.', '6.45 ct', '0.53 g', '1.82 g', 14000, 'Pear-shaped citrine earrings on fine 18K gold chains'),
+  p('Emerald Earrings', 'Earrings', 'emerald-earrings', 'emerald-earrings', 'One of our best sellers: natural emeralds set in 18K yellow gold.', '3.95 ct', '1.88 g', '2.67 g', 48000, 'Emerald hoop earrings in 18K gold beneath a palm leaf'),
+  p('Emerald Eternity Band', 'Rings', 'emerald-eternity-band', 'emerald-eternity-band', 'A double line of oval emeralds set in 18K yellow gold.', '4.45 ct', '1.09 g', '1.980 g', 42172, 'Double-line emerald eternity band in 18K gold'),
+  p('Fiery Opal Necklace', 'Necklaces', 'fiery-opal-necklace', 'fiery-opal-necklace', 'Natural opals with blue-green fire, set in 18K yellow gold.', '6.55 ct', '2.60 g', '3.91 g', 45000, 'Opal station necklace in 18K gold on carved stone'),
+  p('Lucky Clover Pendant (with chain)', 'Pendants', 'lucky-clover', 'lucky-clover', 'Lemon topaz, blue topaz and green peridot set as a clover in 18K gold, bound to attract good luck.', '6.68 ct', '1.995 g', '3.331 g (with attached chain)', 35000, 'Three-stone clover pendant on a fine 18K gold chain'),
+  p('Multi Sapphire Earrings', 'Earrings', 'multi-sapphire-earrings', 'multi-sapphire-earrings', 'Multi-coloured sapphires dazzling on chains of 18K yellow gold.', '5.95 ct', '1.21 g', '2.40 g', 24000, 'Multi-coloured sapphire chain earrings in 18K gold'),
+  p('Multi Sapphire Eternity Band', 'Rings', 'multi-sapphire-eternity-band', 'multi-sapphire-eternity-band', 'Oval multi-coloured sapphires set in 18K yellow gold.', '6.20 ct', '1.19 g', '2.39 g', 32250, 'Multi-coloured oval sapphire eternity band in 18K gold'),
+  p('Rainbow Moonstone Eternity Band', 'Rings', 'rainbow-moonstone-eternity-band', 'rainbow-moonstone-eternity-band', 'A triple line of beautiful rainbow moonstones in 18K yellow gold.', '6.6 ct', '2.09 g', '3.45 g', 59000, 'Triple-line rainbow moonstone eternity band in 18K gold'),
+  p('Rainbow Moonstone Eternity Ring', 'Rings', 'rainbow-moonstone-eternity-ring', 'rainbow-moonstone-eternity-ring', 'Handpicked cut rainbow moonstones in an 18K yellow gold eternity ring.', '7.22 ct', '1.064 g', '2.508 g', 22000, 'Rainbow moonstone eternity ring in 18K gold'),
+  p('Multi Sapphire Square Eternity Ring', 'Rings', 'square-multi-sapphire', 'square-multi-sapphire', 'A unique ring of square-cut multi-coloured sapphires set in 18K yellow gold.', '2.49 ct', '0.842 g', '1.34 g', 24000, 'Square-cut multi-coloured sapphire eternity ring in 18K gold'),
+  p('Tanzanite Pendant', 'Pendants', 'tanzanite-pendant', 'tanzanite-pendant', 'A unique natural tanzanite cabochon set in 18K yellow gold.', '28.26 ct', '0.833 g', '6.485 g (without chain)', 38000, 'Tanzanite cabochon pendant on a gold chain'),
+  p('Tanzanite & Rainbow Moonstone Eternity Ring', 'Rings', 'tanzanite-rainbow-moonstone-eternity-ring', 'tanzanite-rainbow-moonstone-eternity-ring', 'Natural tanzanite and rainbow moonstones in an 18K yellow gold eternity ring.', '4.450 ct', '1.327 g', '2.217 g', 27500, 'Tanzanite and rainbow moonstone eternity ring in 18K gold'),
+  p('Tourmaline Cabochon Eternity Band', 'Rings', 'tourmaline-cabochon-eternity-band', 'tourmaline-cabochon-eternity-band', 'Round multicolour tourmaline cabochons set in 18K yellow gold.', '7.5 ct', '1.56 g', '3.06 g', 37000, 'Multicolour tourmaline cabochon eternity band in 18K gold'),
+  p('Tourmaline Eternity Band', 'Rings', 'tourmaline-cut-eternity-band', 'tourmaline-cut-eternity-band', 'A double line of multicolour tourmalines set in 18K yellow gold.', '4.7 ct', '1 g', '1.94 g', 26000, 'Double-line multicolour tourmaline eternity band in 18K gold'),
+  p('Tourmaline Eternity Ring', 'Rings', 'tourmaline-eternity-ring', 'tourmaline-eternity-ring', 'Natural multicolour tourmalines set in 18K yellow gold.', '5.20 ct', '0.83 g', '1.93 g', 19500, 'Multicolour tourmaline eternity ring in 18K gold', { pos: '100%' }),
+  p('Turquoise Eternity Band', 'Rings', 'turquoise-eternity-band', 'turquoise-eternity-band', 'A triple line of round turquoise cabochons with a unique hue, set in 18K yellow gold.', '9.4 ct', '1.97 g', '3.85 g', 59875, 'Triple-line turquoise eternity band in 18K gold')
 ];
 
 export const categories = [
@@ -110,12 +141,3 @@ export const redirects = {
   'victorian': 'collections/#victorian', 'temple-gold': 'collections/#temple-gold', 'general-1': 'collections/#gemstones',
   'storepolicies': 'store-policy/', 'termsandconditions': 'terms-and-conditions/'
 };
-
-// Pieces on the old store that are not in this catalogue forward to their category.
-const retired = {
-  'earrings/': ['amethyst-citrine-earrings', 'blue-topaz-marquis-earrings', 'citrine-elegance', 'dazzling-citrine', 'emerald-earrings', 'multi-sapphire-earrings'],
-  'necklaces/': ['aquamarine-rainbow-moonstone-necklace', 'fiery-opal-necklace', 'lucky-clover'],
-  'pendants/': ['amethyst-oval-pendant', 'amethyst-pear-pendant', 'blue-topaz-hand-carved-pendant', 'tanzanite-pendant'],
-  'rings/': ['amethyst-cabochon-eternity-ring', 'amethyst-rainbow-moonstone-eternity-ring', 'blue-sapphire-eternity-band', 'citrine-cut-eternity-ring', 'emerald-eternity-band', 'multi-sapphire-eternity-band', 'rainbow-moonstone-eternity-band', 'rainbow-moonstone-eternity-ring', 'square-multi-sapphire', 'tanzanite-rainbow-moonstone-eternity-ring', 'tourmaline-cabochon-eternity-band', 'tourmaline-cut-eternity-band', 'tourmaline-eternity-ring', 'turquoise-eternity-band']
-};
-for (const [to, slugs] of Object.entries(retired)) for (const s of slugs) redirects['product-page/' + s] = to;

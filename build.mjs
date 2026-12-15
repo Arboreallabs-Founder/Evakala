@@ -52,7 +52,7 @@ const products = D.products.map(p => ({
   group: ['Necklaces', 'Pendants'].includes(p.cat) ? 'NP' : p.cat,
   wa: wa(`Hi Evakala, I would like to know more about the ${p.name}.`)
 }));
-const cards = list => list.map((p, i) => ({ ...p, cat: p.cat.toUpperCase(), img: p.src, delay: ((i % 4) * 0.12).toFixed(2) + 's' }));
+const cards = list => list.map((p, i) => ({ ...p, name: esc(p.name), cat: p.cat.toUpperCase(), img: p.src, delay: ((i % 4) * 0.12).toFixed(2) + 's' }));
 const cats = D.categories.map(c => ({ ...c, href: '{{root}}' + c.href, img: im(c.img) }));
 const chips = [['all', 'ALL'], ['Rings', 'RINGS'], ['Earrings', 'EARRINGS'], ['NP', 'NECKLACES &amp; PENDANTS']].map(([id, label], i) => ({
   id, label, cls: i ? '' : 'on', pressed: i ? 'false' : 'true', count: id === 'all' ? products.length : products.filter(p => p.group === id).length
@@ -175,7 +175,7 @@ const started = Date.now() - 2000;
 fs.cpSync(path.join(ROOT, 'src/static'), OUT, { recursive: true });
 
 for (const pg of pages) {
-  const list = pg.cat ? products.filter(p => p.cat === pg.cat) : products;
+  const list = pg.cat ? products.filter(p => p.cat === pg.cat) : pg.id === 'home' ? products.slice(0, D.homeCount) : products;
   const scope = {
     products: cards(list), chips, cats: delayed(cats),
     moreCats: delayed(cats.filter(c => c.key !== pg.cat)),
@@ -197,16 +197,17 @@ for (const pg of pages) {
 
 for (const p of products) {
   const cat = D.categories.find(c => c.key === p.cat);
-  const same = products.filter(x => x !== p && x.cat === p.cat);
-  const related = [...same, ...products.filter(x => x.cat !== p.cat)].slice(0, 4);
-  const spec = [['Metal', '18K gold, BIS hallmarked'], ['Stone weight', p.stone], ['Gold weight', p.gold], ['Gross weight', p.gross]];
+  // The next pieces in the same category, wrapping round, so every piece is linked from others.
+  const inCat = products.filter(x => x.cat === p.cat), at = inCat.indexOf(p);
+  const related = [...inCat.slice(at + 1), ...inCat.slice(0, at), ...products.filter(x => x.cat !== p.cat)].slice(0, 4);
+  const spec = [['Metal', `${p.metal} gold, BIS hallmarked`], ['Stone weight', p.stone], ['Gold weight', p.gold], ['Gross weight', p.gross]];
   const body = `<div class="pd">
-${trail([['HOME', ''], [cat.name, cat.href], [p.name.toUpperCase()]])}
+${trail([['HOME', ''], [cat.name, cat.href], [esc(p.name.toUpperCase())]])}
 <div class="cols">
 <img data-hero src="${p.src}" alt="${esc(p.alt)}">
 <div style="display: flex; flex-direction: column; gap: 22px">
 <p class="cz" style="margin: 0; font-size: 12px; letter-spacing: .32em; color: #0F4C5C">${cat.name}</p>
-<h1 class="cg">${p.name}</h1>
+<h1 class="cg">${esc(p.name)}</h1>
 <div class="line" style="width: 64px; height: 1px; background: #E0AC47; transform-origin: 0 50%"></div>
 <p style="margin: 0; font-size: 18px; line-height: 1.8; color: #4A4239">${p.desc}</p>
 <table class="spec"><tbody>${spec.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>
@@ -218,14 +219,14 @@ ${trail([['HOME', ''], [cat.name, cat.href], [p.name.toUpperCase()]])}
 </div>
 <section style="background: #F7F1E9; padding: clamp(72px, 8vw, 120px) clamp(20px, 4vw, 48px)"><div style="max-width: 1360px; margin: 0 auto">
 <h2 class="cg" style="margin: 0 0 44px; text-align: center; font-weight: 300; font-size: clamp(36px, 4vw, 56px); line-height: 1.05">You may <em>also like</em></h2>
-<div class="grid4">${related.map(r => `<a class="mini" href="${r.href}"><img src="${r.src}" alt="${esc(r.alt)}"><span class="cg">${r.name}</span></a>`).join('')}</div>
+<div class="grid4">${related.map(r => `<a class="mini" href="${r.href}"><img src="${r.src}" alt="${esc(r.alt)}"><span class="cg">${esc(r.name)}</span></a>`).join('')}</div>
 </div></section>`;
   const graph = [crumbs([['Home', ''], [cat.key, cat.href], [p.name, p.url]])];
   // Google rejects Product markup without a price, so it is added only when prices are shown.
-  if (cfg.showPrices) graph.push({ '@type': 'Product', name: p.name, description: p.desc, sku: p.slug, image: imgAbs(p.img), material: '18K gold', brand: { '@type': 'Brand', name: 'Evakala' },
+  if (cfg.showPrices) graph.push({ '@type': 'Product', name: p.name, description: p.desc, sku: p.slug, image: imgAbs(p.img), material: p.metal + ' gold', brand: { '@type': 'Brand', name: 'Evakala' },
     offers: { '@type': 'Offer', url: abs(p.url), priceCurrency: 'INR', price: p.price, seller: { '@type': 'JewelryStore', name: 'Evakala', url: abs('') } } });
   else graph.push({ '@type': 'ItemPage', name: p.name, description: p.desc, url: abs(p.url), primaryImageOfPage: imgAbs(p.img) });
-  page({ url: p.url, title: `${p.name} in 18K Gold | Evakala`, desc: `${p.desc} Stone weight ${p.stone}. Enquire on WhatsApp or view it at our Mumbai boutique.`, image: p.img, imageAlt: p.alt }, body, graph);
+  page({ url: p.url, title: `${esc(p.name)} in ${p.metal} Gold | Evakala`, desc: `${p.desc} Stone weight ${p.stone}. Enquire on WhatsApp or view it at our Mumbai boutique.`, image: p.img, imageAlt: p.alt }, body, graph);
 }
 
 const HEADS = new Set(['Complimentary Shipping', 'Exchange & Return Policy', 'Return Policy', 'Damages', 'BIS Hallmarked and Certified Diamonds', 'Handcrafted', 'Product Identification', 'In-store Pick up', 'Cancellation Policy', 'Links']);

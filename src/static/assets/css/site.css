@@ -177,7 +177,6 @@ dialog.pane a{text-decoration:none}
 @media (max-width:860px){
   .hero-video+div{background:rgba(10,53,64,.66)!important}
   .pnav{display:none!important}
-  .util{justify-content:center!important;text-align:center}.util .ship{display:none}
   .hdr .logo-row{padding-top:16px!important;padding-bottom:14px!important}
   .hdr .lock{font-size:20px!important}
   .pd .cols{grid-template-columns:minmax(0,1fr)}
@@ -186,6 +185,5 @@ dialog.pane a{text-decoration:none}
 @media (max-width:480px){
   .hdr .lock{font-size:16px!important}.hdr .logo-row{gap:4px!important;padding-left:10px!important;padding-right:10px!important}
   .hdr .iconbtn{width:40px}.hdr a[aria-label="Contact us"]{display:none}
-  .util{font-size:11px!important;letter-spacing:.06em!important}
 }
 @media (prefers-reduced-motion:reduce){dialog.pane[open]{animation:none}.track{scroll-behavior:auto}}
