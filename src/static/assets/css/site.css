@@ -108,13 +108,9 @@ html{scroll-padding-top:150px}
 .skip{position:absolute;left:-9999px;top:0;z-index:100;background:#0F4C5C;color:#fff;padding:14px 20px}
 .skip:focus{left:0;color:#fff}
 .iconbtn{position:relative}
-.wcount{position:absolute;top:4px;right:2px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#0F4C5C;color:#fff;font:600 10px/17px 'Nunito Sans',sans-serif;text-align:center}
-.wcount[hidden],[hidden]{display:none!important}
+[hidden]{display:none!important}
 .pwrap{position:relative;width:100%}
 .plink{color:inherit}.plink:hover{color:#0F4C5C}
-.heart{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.86);color:#1A1714;cursor:pointer;display:grid;place-items:center;transition:color .3s ease,background .3s ease}
-.heart:hover{color:#0F4C5C;background:#fff}
-[data-wish][aria-pressed=true] svg{fill:#0F4C5C;stroke:#0F4C5C}
 @media (hover:none){.prod .enq,.pc .enq{opacity:1;transform:none}}
 .fmsg{margin:0;font-size:15px;line-height:1.7;color:#0F4C5C}.fmsg:empty{display:none}.fmsg.err{color:#9B1C1C}
 select.fld,input.fld{border-radius:0}
@@ -172,7 +168,6 @@ dialog.pane a{text-decoration:none}
 .mini{display:flex;flex-direction:column;gap:16px;text-align:center;color:#1A1714;align-items:center}
 .mini img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .mini .cg{font-size:24px}
-.linkbtn{border:0;background:none;padding:10px;font:300 14px 'Nunito Sans',sans-serif;color:#5E554C;text-decoration:underline;cursor:pointer}
 
 @media (max-width:860px){
   .hero-video+div{background:rgba(10,53,64,.66)!important}
@@ -184,6 +179,6 @@ dialog.pane a{text-decoration:none}
 }
 @media (max-width:480px){
   .hdr .lock{font-size:16px!important}.hdr .logo-row{gap:4px!important;padding-left:10px!important;padding-right:10px!important}
-  .hdr .iconbtn{width:40px}.hdr a[aria-label="Contact us"]{display:none}
+  .hdr .iconbtn{width:40px}
 }
 @media (prefers-reduced-motion:reduce){dialog.pane[open]{animation:none}.track{scroll-behavior:auto}}

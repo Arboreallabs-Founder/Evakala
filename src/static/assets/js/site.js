@@ -43,54 +43,11 @@
   };
   if (q) { q.addEventListener('input', search); search(); }
 
-  /* Wishlist, kept in this browser */
-  var KEY = 'evakala-wishlist';
-  var read = function () {
-    try {
-      var v = JSON.parse(localStorage.getItem(KEY));
-      return Array.isArray(v) ? v.filter(function (s) { return C.products.some(function (p) { return p.slug === s; }); }) : [];
-    } catch (e) { return []; }
-  };
-  var list = read();
-  var save = function () { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { /* private mode: kept for this page only */ } };
-  var paint = function () {
-    $$('[data-wish]').forEach(function (b) {
-      var on = list.indexOf(b.getAttribute('data-wish')) >= 0;
-      b.setAttribute('aria-pressed', on);
-      var t = $('[data-wish-text]', b);
-      if (t) t.textContent = on ? 'SAVED TO WISHLIST' : 'SAVE TO WISHLIST';
-    });
-    $$('[data-wish-count]').forEach(function (n) { n.textContent = list.length; n.hidden = !list.length; });
-    var page = $('#wishlist-items');
-    if (!page) return;
-    page.textContent = '';
-    var chosen = list.map(function (s) { return C.products.find(function (p) { return p.slug === s; }); });
-    chosen.forEach(function (p) {
-      var rm = el('button', { type: 'button', class: 'linkbtn', 'aria-label': 'Remove ' + p.name }, ['Remove']);
-      rm.addEventListener('click', function () { toggle(p.slug); });
-      page.append(el('div', {}, [
-        el('a', { class: 'mini', href: root + p.url }, [el('img', { src: root + p.img, alt: p.alt, width: 640, height: 640 }), el('span', { class: 'cg' }, [p.name])]),
-        el('div', { style: 'text-align:center' }, [rm])
-      ]));
-    });
-    $('#wishlist-empty').hidden = !!list.length;
-    $('#wishlist-actions').hidden = !list.length;
-    $('#wishlist-enquire').href = wa('Hi Evakala, I would like to know more about: ' + chosen.map(function (p) { return p.name; }).join(', ') + '.');
-  };
-  var toggle = function (s) {
-    var i = list.indexOf(s);
-    if (i >= 0) list.splice(i, 1); else { list.push(s); track('add_to_wishlist', { item_id: s }); }
-    save(); paint();
-  };
+  /* Contact clicks */
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-wish]');
-    if (b) toggle(b.getAttribute('data-wish'));
     var a = e.target.closest('a[href*="wa.me"],a[href^="tel:"],a[href^="mailto:"]');
     if (a) track('contact', { method: a.href.split(':')[0] === 'https' ? 'whatsapp' : a.href.split(':')[0] });
   });
-  window.addEventListener('storage', function (e) { if (e.key === KEY) { list = read(); paint(); } });
-  window.addEventListener('pageshow', function (e) { if (e.persisted) { list = read(); paint(); } });
-  paint();
 
   /* Carousel */
   $$('[data-carousel]').forEach(function (b) {

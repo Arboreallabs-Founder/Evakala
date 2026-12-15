@@ -3,7 +3,6 @@
 <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,8,6,.66), rgba(10,8,6,.12) 60%)"></div>
 <div style="position: absolute; left: 0; right: 0; bottom: clamp(44px, 7vh, 80px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; color: #FFFFFF; padding: 0 24px">
 <p class="crumb hf" style="--d: .2s; margin: 0; font-size: 12px; letter-spacing: .2em"><a href="{{root}}">HOME</a> <span aria-hidden="true" style="margin: 0 8px; opacity: .6">/</span> NECKLACES</p>
-<p class="cz hf" style="--d: .35s; margin: 0; font-size: 13px; letter-spacing: .34em; color: #E0AC47">JEWELLERY</p>
 <h1 class="cg hf" style="--d: .5s; margin: 0; font-weight: 300; font-size: clamp(48px, 6vw, 92px); line-height: 1">Necklaces</h1>
 </div>
 </section>
@@ -17,9 +16,8 @@
 <div class="pgrid rv" style="opacity: 1; transform: none; max-width: 1440px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 64px clamp(16px, 2vw, 28px)">
 <sc-for list="{{ products }}" as="p">
 <article class="pc" style="--d: {{ p.delay }}; display: flex; flex-direction: column; gap: 22px; align-items: center; text-align: center">
-<div class="pwrap"><a class="zm" href="{{ p.href }}" tabindex="-1" style="display: block; width: 100%; aspect-ratio: 4/5; background: #F7F1E9"><img src="{{ p.img }}" alt="{{ p.alt }}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: {{ p.pos }}"></a><button type="button" class="heart" data-wish="{{ p.slug }}" aria-pressed="false" aria-label="Save {{ p.name }} to wishlist"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button></div>
+<div class="pwrap"><a class="zm" href="{{ p.href }}" tabindex="-1" style="display: block; width: 100%; aspect-ratio: 4/5; background: #F7F1E9"><img src="{{ p.img }}" alt="{{ p.alt }}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: {{ p.pos }}"></a></div>
 <div style="display: flex; flex-direction: column; gap: 8px; align-items: center">
-<p class="cz" style="margin: 0; font-size: 11px; letter-spacing: .28em; color: #5E554C">{{ p.cat }}</p>
 <h3 class="cg" style="margin: 0; font-size: 28px; font-weight: 400; line-height: 1.2"><a class="plink" href="{{ p.href }}">{{ p.name }}</a></h3>
 <a class="enq cz ul" href="{{ p.wa }}" aria-label="Enquire about {{ p.name }} on WhatsApp" target="_blank" rel="noopener" style="font-size: 11px; letter-spacing: .24em; margin-top: 6px">ENQUIRE</a>
 </div>
@@ -30,7 +28,6 @@
 <section style="padding: clamp(88px, 10vw, 140px) 24px">
 <div class="rv" style="max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; align-items: center; text-align: center">
 <img src="{{root}}assets/img/evakala-mark-a.webp" alt="" style="width: 48px; height: 48px">
-<p class="cz" style="margin: 0; font-size: 13px; letter-spacing: .34em; color: #0F4C5C">PRIVATE VIEWING</p>
 <h2 class="cg" style="margin: 0; font-weight: 300; font-size: clamp(36px, 4vw, 56px); line-height: 1.1">See every piece <em>in person</em></h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.8; color: #4A4239">Visit our boutique at the Taj President, Cuffe Parade, to view the collection and try pieces on.</p>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px">
@@ -42,7 +39,6 @@
 <section style="background: #F7F1E9; padding: clamp(80px, 9vw, 130px) clamp(20px, 4vw, 48px)">
 <div style="max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
 <div class="rv" style="text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center">
-<p class="cz" style="margin: 0; font-size: 13px; letter-spacing: .34em; color: #0F4C5C">CONTINUE</p>
 <h2 class="cg" style="margin: 0; font-weight: 300; font-size: clamp(36px, 4vw, 56px); line-height: 1.05">Explore <em>more jewellery</em></h2>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: clamp(16px, 2vw, 28px)">

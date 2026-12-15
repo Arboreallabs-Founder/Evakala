@@ -94,7 +94,7 @@ const panes = url => `
 <dialog id="menu-pane" class="pane drawer" aria-label="Menu"><div class="in">
 <div class="pane-top"><span class="cz" style="font-size: 12px; letter-spacing: .3em; color: #0F4C5C">MENU</span>${close}</div>
 <nav aria-label="Menu">${[['', 'HOME'], ...nav].map(([u, n]) => `<a href="{{root}}${u}"${u === url ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
-<div class="more"><a href="{{root}}boutique/#appointment">Book an appointment</a><a href="{{root}}wishlist/">My wishlist</a><a href="{{root}}faq/">FAQs</a><a href="tel:+919820732852">+91 98207 32852</a><a href="https://wa.me/${cfg.whatsapp}" target="_blank" rel="noopener">Message us on WhatsApp</a></div>
+<div class="more"><a href="{{root}}boutique/#appointment">Book an appointment</a><a href="{{root}}boutique/#contact">Contact us</a><a href="{{root}}faq/">FAQs</a><a href="tel:+919820732852">+91 98207 32852</a><a href="https://wa.me/${cfg.whatsapp}" target="_blank" rel="noopener">Message us on WhatsApp</a></div>
 </div></dialog>
 <dialog id="search-pane" class="pane searchp" aria-label="Search"><div class="in">
 <div class="pane-top"><label for="search-q" class="cz" style="font-size: 12px; letter-spacing: .3em; color: #0F4C5C">SEARCH EVAKALA</label>${close}</div>
@@ -206,13 +206,12 @@ ${trail([['HOME', ''], [cat.name, cat.href], [esc(p.name.toUpperCase())]])}
 <div class="cols">
 <img data-hero src="${p.src}" alt="${esc(p.alt)}">
 <div style="display: flex; flex-direction: column; gap: 22px">
-<p class="cz" style="margin: 0; font-size: 12px; letter-spacing: .32em; color: #0F4C5C">${cat.name}</p>
 <h1 class="cg">${esc(p.name)}</h1>
 <div class="line" style="width: 64px; height: 1px; background: #E0AC47; transform-origin: 0 50%"></div>
 <p style="margin: 0; font-size: 18px; line-height: 1.8; color: #4A4239">${p.desc}</p>
 <table class="spec"><tbody>${spec.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>
 <p style="margin: 0; font-size: 16px; line-height: 1.8; color: #4A4239">${cfg.showPrices ? `<strong style="font-size: 22px; font-weight: 400; color: #1A1714">${inr(p.price)}</strong><br>` : ''}Prices follow the prevailing gold rate. Message us for ${cfg.showPrices ? 'confirmation' : 'today’s price'} and availability.</p>
-<div class="ctas"><a class="btn btn-teal cz" href="${p.wa}" target="_blank" rel="noopener">ENQUIRE ON WHATSAPP</a><button type="button" class="btn btn-line" data-wish="${p.slug}" aria-pressed="false"><span data-wish-text>SAVE TO WISHLIST</span></button></div>
+<div class="ctas"><a class="btn btn-teal cz" href="${p.wa}" target="_blank" rel="noopener">ENQUIRE ON WHATSAPP</a></div>
 <a class="cz ul" href="{{root}}boutique/#appointment" style="align-self: flex-start; font-size: 12px; letter-spacing: .26em">SEE IT AT THE BOUTIQUE</a>
 </div>
 </div>
@@ -245,16 +244,6 @@ doc('faq/', 'FAQs', 'FAQs: Delivery, Sizing, Custom Jewellery | Evakala', 'Answe
   D.faqs.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('\n') + `\n<div class="ctas" style="margin-top: 48px"><a class="btn btn-teal cz" href="https://wa.me/${cfg.whatsapp}" target="_blank" rel="noopener">ASK ON WHATSAPP</a><a class="btn btn-line cz" href="{{root}}boutique/#contact">CONTACT US</a></div>`,
   [{ '@type': 'FAQPage', mainEntity: D.faqs.map(([name, t]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text: t } })) }]);
 
-page({ url: 'wishlist/', noindex: true, title: 'My Wishlist | Evakala', desc: 'The Evakala pieces you have saved.' }, top('My wishlist', 'My <em>wishlist</em>') + `
-<div class="pd" style="padding-top: 64px">
-<div id="wishlist-empty" style="text-align: center"><p style="font-size: 18px; margin: 0 0 28px">You have not saved any pieces yet. Tap the heart on a piece to keep it here.</p><div class="ctas" style="justify-content: center"><a class="btn btn-teal cz" href="{{root}}everyday/">SHOP ALL JEWELLERY</a></div></div>
-<div id="wishlist-items" class="grid4"></div>
-<div id="wishlist-actions" hidden style="margin-top: 56px; text-align: center"><div class="ctas" style="justify-content: center"><a id="wishlist-enquire" class="btn btn-teal cz" href="https://wa.me/${cfg.whatsapp}" target="_blank" rel="noopener">ENQUIRE ABOUT THESE PIECES</a><a class="btn btn-line cz" href="{{root}}boutique/#appointment">SEE THEM IN PERSON</a></div><p style="font-size: 14px; color: #5E554C; margin: 24px 0 0">Your wishlist is kept in this browser only.</p></div>
-</div>`);
-page({ url: 'account/', noindex: true, title: 'My Evakala', desc: 'Help with Evakala orders, appointments and saved pieces.' }, top('My Evakala', 'My <em>Evakala</em>') + `
-<div class="prose"><h2>Your orders</h2><p>Message us with your name and phone number for an update, an exchange or a repair.</p><div class="ctas"><a class="btn btn-teal cz" href="${wa('Hi Evakala, I would like help with my order.')}" target="_blank" rel="noopener">ASK ABOUT AN ORDER</a></div>
-<h2>Your saved pieces</h2><p>Everything you have marked with a heart on this device.</p><div class="ctas"><a class="btn btn-line cz" href="{{root}}wishlist/">VIEW MY WISHLIST</a></div>
-<h2>Your appointments</h2><p>Book a private viewing at the Taj President, Mumbai.</p><div class="ctas"><a class="btn btn-line cz" href="{{root}}boutique/#appointment">BOOK AN APPOINTMENT</a></div></div>`);
 page({ url: '', is404: true, noindex: true, title: 'Page not found | Evakala', desc: 'This page could not be found.' }, top('Not found', 'This page has <em>moved on</em>') + `
 <div class="prose" style="text-align: center"><p>We could not find the page you were looking for.</p><div class="ctas" style="justify-content: center; margin-top: 28px"><a class="btn btn-teal cz" href="{{root}}collections/">DISCOVER THE COLLECTIONS</a><a class="btn btn-line cz" href="./">GO TO THE HOME PAGE</a></div></div>`);
 
